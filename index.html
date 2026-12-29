@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dezgital AI Studio</title>
+<style>
+:root{--plum:#29172d;--berry:#754064;--rose:#c875a0;--pink:#f4dce9;--bg:#fbf7fa;--ink:#302431;--muted:#806f7e;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,Arial,sans-serif}
+.app{display:flex;min-height:100vh}.side{width:245px;background:var(--plum);color:#fff;padding:24px 16px;flex-shrink:0}
+.brand{font-weight:800;font-size:19px;letter-spacing:.4px;margin:4px 8px 5px}.tag{color:#d8b6cc;font-size:11px;margin:0 8px 28px}
+.navlabel{font-size:10px;color:#bda6b9;text-transform:uppercase;letter-spacing:1.5px;margin:22px 10px 8px}
+.nav button{width:100%;display:flex;gap:12px;align-items:center;background:none;border:0;color:#e9dce8;padding:11px 12px;border-radius:10px;text-align:left;cursor:pointer;margin:3px 0;font-size:13px}
+.nav button:hover,.nav button.active{background:#57334f;color:#fff}.main{flex:1;min-width:0;padding:30px 4.5% 55px;max-width:1500px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.eyebrow{color:var(--berry);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:29px;margin:7px 0 5px;color:var(--plum)}.sub{color:var(--muted);margin:0}.pill{background:#f3e2ed;color:#874c70;padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(120deg,#3a203c,#7d456b);color:white;border-radius:20px;padding:28px 30px;margin-bottom:23px}.hero h2{font-size:25px;margin:0 0 8px}.hero p{color:#f0ddea;margin:0;max-width:650px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.tile,.panel,.stat{background:white;border:1px solid #eee3eb;border-radius:16px;padding:19px;box-shadow:0 5px 20px #41213b08}
+.tile{cursor:pointer;transition:.15s;display:block;text-align:left;font-family:inherit;color:inherit}.tile:hover{transform:translateY(-2px);border-color:#d6a4bf}.ico{display:block;font-size:24px;margin-bottom:10px}.tile .title{display:block;margin-bottom:5px;font-size:15px;font-weight:700}.tile .desc{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 25px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px;color:var(--berry)}
+.panel{margin-top:14px}.panel h2{margin:0 0 6px;font-size:20px}.hint{font-size:13px;color:var(--muted);margin:0 0 18px}
+label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px}input,textarea,select{width:100%;padding:12px 13px;border:1px solid #e6d8e2;border-radius:10px;background:#fff;font-family:inherit;font-size:16px;color:var(--ink);outline:none}textarea{min-height:105px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--rose);box-shadow:0 0 0 3px #c875a01b}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:13px}.primary{background:var(--berry);color:white}.secondary{background:#f3e5ee;color:var(--berry)}.danger{background:#fbe9e9;color:#9c4141}.btn:hover{filter:brightness(.97)}
+.output{white-space:pre-wrap;background:#fcf8fb;border:1px dashed #d9bdcf;border-radius:12px;padding:15px;min-height:100px;line-height:1.65;font-size:13px;margin-top:12px}
+.hidden{display:none!important}.empty{color:#9b8998;font-size:13px}.saved-item{padding:14px 0;border-bottom:1px solid #f0e7ee}.saved-item:last-child{border:0}.saved-item strong{display:block;margin-bottom:5px}.saved-item p{white-space:pre-wrap;color:#655563;font-size:13px;margin:5px 0}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--plum);color:#fff;padding:11px 15px;border-radius:10px;font-size:13px;font-weight:600;box-shadow:0 10px 25px #29172d38;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:99}
+.toast.show{opacity:1;transform:translateY(0)}
+footer{color:#9b8998;font-size:11px;margin-top:30px}
+@media(max-width:850px){.side{width:205px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.app{display:block}.side{width:100%;padding:14px}.brand{display:inline-block}.tag{display:inline-block;margin:0 0 0 8px}.nav{display:flex;overflow:auto;gap:5px;margin-top:12px}.navlabel{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.main{padding:22px 15px}.top{margin-bottom:18px}.grid{grid-template-columns:1fr 1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:20px}.hero{padding:22px}.hero h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand">✦ DEZGITAL AI STUDIO</div><div class="tag">Your Creative AI Workspace</div>
+ <div class="navlabel">Workspace</div><nav class="nav">
+ <button class="active" data-page="dashboard">⌂ Dashboard</button>
+ <button data-page="story">✎ AI Story Studio</button>
+ <button data-page="ugc">▣ UGC Script + Video</button>
+ <button data-page="image">▧ Image Prompt Studio</button>
+ <button data-page="video">▶ Video Prompt Studio</button>
+ <button data-page="marketing">✧ Marketing Assistant</button>
+ <button data-page="library">▤ Prompt Library</button>
+ <button data-page="saved">▣ My Creations</button>
+ </nav>
+ <div class="navlabel">Account</div><nav class="nav"><button data-page="settings">⚙ Settings & About</button></nav>
+</aside>
+<main class="main">
+<div class="top"><div><div class="eyebrow">Creative workspace</div><h1 id="pageTitle">Welcome to your studio</h1><p class="sub" id="pageSub">Turn your ideas into creative assets.</p></div><span class="pill">PROTOTYPE · LOCAL MODE</span></div>
+<section id="dashboard">
+ <div class="hero"><h2>Create something amazing.</h2><p>Your creative workspace for stories, marketing content, product scripts and AI prompts. Choose a tool below to get started.</p></div>
+ <div class="stats"><div class="stat"><small>Saved creations</small><strong id="countSaved">0</strong></div><div class="stat"><small>Creative tools</small><strong id="countTools">0</strong></div><div class="stat"><small>Connection</small><strong style="font-size:16px">Local mode</strong></div></div>
+ <div class="grid">
+ <button type="button" class="tile" data-go="story"><span class="ico">📖</span><span class="title">Story Prompt Builder</span><span class="desc">Outline + start-to-finish scene prompts.</span></button>
+ <button type="button" class="tile" data-go="ugc"><span class="ico">🎬</span><span class="title">UGC Script + Video</span><span class="desc">All-in-one script + start-to-finish video prompts.</span></button>
+ <button type="button" class="tile" data-go="image"><span class="ico">🎨</span><span class="title">Image Prompt Studio</span><span class="desc">Create detailed image-generation prompts.</span></button>
+ <button type="button" class="tile" data-go="video"><span class="ico">🎥</span><span class="title">Video Prompt Studio</span><span class="desc">Scene-by-scene prompts for AI video tools.</span></button>
+ <button type="button" class="tile" data-go="marketing"><span class="ico">📣</span><span class="title">Marketing Assistant</span><span class="desc">Ready-to-post draft + image prompt.</span></button>
+ <button type="button" class="tile" data-go="library"><span class="ico">📚</span><span class="title">Prompt Library</span><span class="desc">Use ready-made prompt starters.</span></button>
+ <button type="button" class="tile" data-go="saved"><span class="ico">🗂️</span><span class="title">My Creations</span><span class="desc">Review and copy your saved outputs.</span></button>
+ </div>
+</section>
+<section id="tool" class="hidden">
+ <div class="panel"><h2 id="toolHeading"></h2><p class="hint" id="toolHint"></p><div id="fields"></div>
+ <div class="actions"><button class="btn primary" id="generate">✦ Generate prompt</button><button class="btn secondary" id="clear">Clear</button></div>
+ <label>Generated output (ready to copy & use)</label><div class="output" id="result"></div>
+ <div class="actions"><button class="btn secondary" id="copy">Copy result</button><button class="btn secondary" id="save">Save to My Creations</button></div>
+ </div>
+</section>
+<section id="library" class="hidden">
+ <div class="panel"><h2>Prompt Library</h2><p class="hint">Choose a starter prompt and send it to the relevant studio.</p><div id="libraryItems"></div></div>
+</section>
+<section id="saved" class="hidden">
+ <div class="panel"><h2>My Creations</h2><p class="hint">Saved locally in this browser on this device.</p><div id="savedList"></div>
+ <div class="actions">
+  <button class="btn secondary" id="exportJson">Export JSON</button>
+  <button class="btn secondary" id="importBtn">Import JSON</button>
+  <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+  <button class="btn danger" id="deleteAll">Delete all saved items</button>
+ </div></div>
+</section>
+<section id="settings" class="hidden">
+ <div class="panel"><h2>Prototype settings</h2><p class="hint">This first version runs in your browser. Your saved creations stay on this device.</p><p><b>AI connection:</b> Not connected yet. The tools use structured prompt templates, not a live AI model.</p><p><b>Next upgrade:</b> Connect a secure AI provider through a backend. Never paste API keys into this HTML file or a public repository.</p></div>
+</section>
+<footer>Dezgital AI Studio · Prototype build · Local browser storage</footer>
+</main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const configs={
+story:{
+  title:"AI Story Studio (Outline + Scene Prompts)",
+  hint:"Isang pindot lang: lalabas na agad ang structured story outline at 4 ready-to-use scene prompts.",
+  fields:[
+    ["idea","Story idea","textarea","A little rabbit discovers a glowing doorway in a magical forest."],
+    ["genre","Genre","select",["Adventure","Fantasy","Comedy","Heartwarming","Educational"]],
+    ["audience","Audience","text","Children"]
+  ],
+  make:v=>{
+    const scenes=[
+      `Opening / Hook: ${v.idea}`,
+      `Rising action: The main character steps carefully inside and notices one surprising detail.`,
+      `Turning point: A small challenge tests their patience and kindness.`,
+      `Ending & lesson: A warm resolution with a gentle takeaway for ${v.audience.toLowerCase()}.`
+    ];
+    const prompts=scenes.map((act,i)=>
+      `SCENE ${i+1}\nCreate a short ${v.genre.toLowerCase()} animated clip, 9:16 vertical.\nSUBJECT: ${v.idea}\nACTION: ${act}\nCAMERA: gentle, steady framing with clear focal subject.\nDIALOGUE: None.\nAVOID: text overlays, watermarks, distorted anatomy.`
+    ).join("\n\n---\n\n");
+    return `=== PART 1: STORY OUTLINE (${v.genre} · ${v.audience}) ===\n\n`+
+      `IDEA: ${v.idea}\n`+
+      `1. Beginning: Introduce the setting and main character.\n`+
+      `2. Middle: Build one small problem or discovery.\n`+
+      `3. Ending: Wrap up calmly with a clear emotional takeaway.\n\n`+
+      `==================================================\n\n`+
+      `=== PART 2: SCENE PROMPTS (START TO FINISH) ===\n\n`+
+      prompts;
+  }
+},
+ugc:{title:"UGC Script + Video Studio (Start to Finish)",hint:"Isang form lang: lalabas na agad ang complete script (for CapCut/VO) at 4-scene video prompts (for Google Flow). Tip: i-upload ang actual product photo mo sa Google Flow bilang reference.",fields:[["product","Product name","text","Savie padded sleepwear"],["look","Product look / color & setting","text","soft pastel fabric on a neat sunlit bed"],["benefit","Main benefit or feature","textarea","Soft, comfortable sleepwear for relaxing at home."],["style","Video style","select",["Hands-only demonstration","Talking to camera","Voiceover with product shots","Unboxing"]],["length","Video length","select",["15 seconds","30 seconds","45 seconds"]],["lang","Script language","select",["Taglish","Tagalog","English"]]],make:v=>{
+const vo=v.lang==="English"?{
+h:`Looking for cozy sleepwear that feels soft at home? Meet ${v.product}.`,
+f:`Here's a closer look—${v.benefit.toLowerCase().replace(/\.$/,"")}.`,
+d:`Look at the neat stitching and relaxed drape made for everyday comfort.`,
+c:`If you love comfortable loungewear, check out ${v.product} in the link below.`
+}:v.lang==="Tagalog"?{
+h:`Naghahanap ka ba ng malambot na pantulog sa bahay? Ito ang ${v.product}.`,
+f:`Tingnan natin nang malapitan—${v.benefit}`,
+d:`Maayos ang tahi at magaan ang bagsak ng tela para sa komportableng pahinga.`,
+c:`Kung gusto mo ng ganitong pang-relax sa bahay, i-check ang ${v.product} sa link.`
+}:{
+h:`Naghahanap ka ba ng soft at cozy sleepwear sa bahay? Check out ${v.product}.`,
+f:`Closer look tayo—${v.benefit}`,
+d:`Super neat ang stitching at relaxed ang drape, bagay sa everyday rest.`,
+c:`Kung love mo ang comfy sleepwear, check ${v.product} sa link below.`
+};
+const subject=v.style==="Hands-only demonstration"?`Close-up female hands with natural nails showing ${v.product} (${v.look})`:`Creator showcasing ${v.product} (${v.look}) in a ${v.style.toLowerCase()} style`;
+const s1=`Hands gently smoothing ${v.product} to reveal its soft texture`;
+const s2=`Hands lifting and softly pinching the fabric to show comfort and thickness`;
+const s3=`Close-up shot showing neat stitching, finish, and relaxed drape`;
+const s4=`Neatly folded ${v.product} resting calmly with a gentle hand tap`;
+return `=== PART 1: COMPLETE UGC SCRIPT (${v.length} · ${v.lang}) ===\n\n`+
+`[0–3s | HOOK]\nVO: "${vo.h}"\nOn-screen text: Soft & cozy at home\n\n`+
+`[3–8s | FEATURE & DEMO]\nVO: "${vo.f}"\nOn-screen text: Made for relaxing\n\n`+
+`[8–12s | DETAIL CLOSE-UP]\nVO: "${vo.d}"\nOn-screen text: Neat stitching & drape\n\n`+
+`[12–15s | GENTLE CTA]\nVO: "${vo.c}"\nOn-screen text: Check link below\n\n`+
+`==================================================\n\n`+
+`=== PART 2: READY-TO-USE VIDEO PROMPTS (START TO FINISH) ===\n\n`+
+[s1,s2,s3,s4].map((act,i)=>`SCENE ${i+1}\nCreate a short photorealistic cinematic video clip, 9:16 vertical.\nCHARACTER (keep identical in every scene): ${subject}.\nACTION: ${act}.\nCAMERA: smooth, steady shot with the product as the clear focus.\nDIALOGUE: None.\nAVOID: on-screen text, watermarks, distorted anatomy, changes to the product look.`).join("\n\n---\n\n");
+}},
+image:{title:"AI Image Prompt Studio",hint:"Describe the image you want: subject, setting and visual style.",fields:[["idea","What image do you want?","textarea","A cute Filipino toddler rabbit exploring a magical forest"],["style","Visual style","select",["Photorealistic cinematic","3D animated family film","Watercolor illustration","Anime","Editorial photography"]],["ratio","Aspect ratio","select",["9:16 vertical","16:9 landscape","1:1 square","4:5 portrait"]],["details","Extra details (optional)","textarea","Warm golden sunlight, expressive eyes, detailed fur, lush forest"]],make:v=>`Create a high-quality ${v.style.toLowerCase()} image.\n\nSUBJECT AND ACTION: ${v.idea}\nENVIRONMENT AND DETAILS: ${v.details||"Add a visually rich environment that supports the subject."}\nCOMPOSITION: ${v.ratio}; clear focal subject, balanced framing, intentional depth and perspective.\nLIGHTING: cinematic, natural and consistent with the scene.\nQUALITY: refined textures, appealing color harmony, clean details.\nAVOID: distorted anatomy, extra limbs, duplicate subjects, unreadable text, logos and watermarks.`},
+video:{title:"Video Prompt Studio",hint:"Isang linya = isang scene. Para sa dialogue, lagyan ng | pagkatapos ng action.",fields:[["character","Character description","textarea","A small white bunny with big brown eyes and a blue shirt"],["scenes","Scenes (one per line)","textarea","Bunny wakes up and stretches | Good morning!\nBunny walks into the garden"],["style","Visual style","select",["3D animated family film","Photorealistic cinematic","Watercolor animation","Anime"]],["ratio","Aspect ratio","select",["9:16 vertical","16:9 landscape"]]],make:v=>v.scenes.split("\n").map(l=>l.trim()).filter(Boolean).map((l,i)=>{const [action,...rest]=l.split("|");const line=rest.join("|").trim();return `SCENE ${i+1}\nCreate a short ${v.style.toLowerCase()} video clip, ${v.ratio}.\nCHARACTER (keep identical in every scene): ${v.character}\nACTION: ${action.trim()}\nCAMERA: smooth, steady shot with the character as the clear focus.\nDIALOGUE: ${line?`"${line}"`:"None."}\nAVOID: on-screen text, watermarks, distorted anatomy, changes to the character's look.`}).join("\n\n---\n\n")},
+marketing:{title:"Marketing Assistant (Ready to Post + Image Prompt)",hint:"Isang pindot lang: lalabas na agad ang ready-to-post draft at image prompt na puwedeng i-paste sa image tool.",fields:[["business","Business or offer","text","JS House Painting Services"],["audience","Target audience","text","Homeowners in Davao City"],["goal","Marketing goal","select",["Get inquiries","Build awareness","Promote a service","Educate customers"]],["details","Key details","textarea","Interior and exterior repainting; free estimate by message."],["lang","Caption language","select",["Taglish","Tagalog","English"]]],make:v=>{
+const hook=v.lang==="English"
+?`Thinking of refreshing your home in ${v.audience.replace(/^Homeowners in /i,"")}?`
+:v.lang==="Tagalog"
+?`Naghahanap ka ba ng maayos na pagpapapintura para sa bahay mo?`
+:`Kupas o bitak-bitak na ba ang pintura ng bahay mo?`;
+const caption=v.lang==="English"
+?`A clean coat of paint can make everyday spaces feel brighter and better cared for. ${v.business} offers ${v.details.toLowerCase().replace(/\.$/,"")} for ${v.audience.toLowerCase()}.`
+:v.lang==="Tagalog"
+?`Nakakatulong ang maayos na pintura para magmukhang malinis at maaliwalas ang tahanan. Nag-aalok ang ${v.business} ng ${v.details.toLowerCase().replace(/\.$/,"")} para sa ${v.audience.toLowerCase()}.`
+:`Fresh coat ng pintura ang isa sa pinakasimpleng paraan para magmukhang alaga at maaliwalas ulit ang bahay. Sa ${v.business}, may ${v.details.toLowerCase().replace(/\.$/,"")} para sa ${v.audience.toLowerCase()}.`;
+const cta=v.lang==="English"
+?`Send us a message to request a free estimate and discuss your timeline.`
+:v.lang==="Tagalog"
+?`Magpadala ng mensahe para sa libreng estimate at mapag-usapan ang plano ng bahay mo.`
+:`Mag-message lang sa amin para sa free estimate at pag-usapan natin ang timeline ng bahay mo.`;
+const angles=[
+`1. Before & Prep: Surface cleaning, sanding, and careful masking before repainting.`,
+`2. Room & Exterior Refresh: Practical color pairing with natural daylight.`,
+`3. Estimate Q&A: What is included in the quote, scope, and expected turnaround.`
+].join("\n");
+const imgPrompt=`Create a photorealistic architectural editorial photo for ${v.business}.\nSUBJECT: Clean, freshly repainted residential house in ${v.audience.toLowerCase()} with neat interior/exterior finish (${v.details}).\nCOMPOSITION: 4:5 portrait social media graphic framing, clear focal subject, balanced space.\nLIGHTING: Natural morning sunlight, soft shadows, realistic textures.\nAVOID: watermarks, distorted walls, messy cables, fake badges, unsupported promo text.`;
+return `=== PART 1: READY-TO-POST DRAFT (${v.lang} · ${v.goal}) ===\n\nHOOK:\n${hook}\n\nCAPTION:\n${caption}\n\nCALL TO ACTION:\n${cta}\n\n3 CONTENT ANGLES:\n${angles}\n\n==================================================\n\n=== PART 2: READY-TO-USE IMAGE PROMPT ===\n\n${imgPrompt}`;
+}}
+};
+const samples=[["image","3D animal character","A lovable 3D animated animal character, expressive face, appealing proportions, detailed fur, cinematic soft lighting, richly designed environment, family-friendly animated film quality."],["story","Heartwarming animal story","An original heartwarming animal story with a memorable character, a small challenge, a meaningful friendship and a hopeful ending."],["ugc","Hands-only product video","Savie padded sleepwear"],["marketing","Local service business post","JS House Painting Services"]];
+let current="image",lastResult="",toastTimer=null;
+const drafts={};
+const $=id=>document.getElementById(id);
+const EMPTY="Your generated prompt will appear here.";
+function showToast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
+function keepDraft(){if($("tool").classList.contains("hidden"))return;drafts[current]={values:values(),result:lastResult}}
+function page(p){
+ keepDraft();
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
+ const titles={dashboard:["Welcome to your studio","Turn your ideas into creative assets."],library:["Prompt Library","Ready-made starters for your creative workflow."],saved:["My Creations","Your saved work on this browser."],settings:["Settings & About","Prototype information and connection status."]};
+ if(configs[p]){current=p;$("tool").classList.remove("hidden");renderTool(p);$("pageTitle").textContent=configs[p].title;$("pageSub").textContent=configs[p].hint}
+ else{$(p).classList.remove("hidden");$("pageTitle").textContent=titles[p][0];$("pageSub").textContent=titles[p][1];if(p==="saved")renderSaved();if(p==="library")renderLibrary()}
+}
+function renderTool(p){
+ const c=configs[p];$("toolHeading").textContent=c.title;$("toolHint").textContent=c.hint;
+ $("fields").innerHTML=c.fields.map(([id,label,type,opts])=>`<label for="${id}">${label}</label>${type==="select"?`<select id="${id}">${opts.map(o=>`<option>${escapeHtml(o)}</option>`).join("")}</select>`:type==="textarea"?`<textarea id="${id}" placeholder="Type here...">${escapeHtml(opts)}</textarea>`:`<input id="${id}" placeholder="Type here..." value="${escapeHtml(opts)}">`}`).join("");
+ const d=drafts[p];
+ if(d)c.fields.forEach(([id])=>{if(Object.prototype.hasOwnProperty.call(d.values,id))$(id).value=d.values[id]});
+ lastResult=d?d.result:"";$("result").textContent=lastResult||EMPTY;
+}
+function values(){let v={};configs[current].fields.forEach(([id])=>v[id]=$(id).value.trim());return v}
+function generate(){
+ const v=values();
+ const required=configs[current].fields.filter(f=>f[2]!=="select"&&!(current==="image"&&f[0]==="details")&&!(current==="ugc"&&!["product","look","benefit"].includes(f[0])));
+ const missing=required.filter(f=>!v[f[0]]);
+ if(missing.length){lastResult="";$("result").textContent="Paki-fill up: "+missing.map(f=>f[1]).join(", ");return}
+ lastResult=configs[current].make(v);$("result").textContent=lastResult;
+}
+function getSaved(){try{const a=JSON.parse(localStorage.getItem("dezStudioSaved")||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
+function setSaved(a){try{localStorage.setItem("dezStudioSaved",JSON.stringify(a))}catch(e){showToast("Hindi ma-save sa browser na ito.");return false}updateCount();return true}
+function updateCount(){$("countSaved").textContent=getSaved().length;$("countTools").textContent=Object.keys(configs).length}
+function renderSaved(){const a=getSaved();$("savedList").innerHTML=a.length?a.map((x,i)=>`<div class="saved-item"><strong>${escapeHtml(x.title)} · ${escapeHtml(new Date(x.date).toLocaleString())}</strong><p>${escapeHtml(x.text)}</p><div class="actions"><button class="btn secondary" onclick="copySaved(${i})">Copy</button><button class="btn danger" onclick="removeSaved(${i})">Delete</button></div></div>`).join(""):'<p class="empty">No saved creations yet. Generate something and choose Save.</p>';$("deleteAll").classList.toggle("hidden",!a.length);$("exportJson").classList.toggle("hidden",!a.length)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>showToast("Copied!")).catch(()=>fallbackCopy(t))}else fallbackCopy(t)}
+function fallbackCopy(t){const el=document.createElement("textarea");el.value=t;document.body.appendChild(el);el.select();const ok=document.execCommand("copy");el.remove();showToast(ok?"Copied!":"Hindi na-copy. I-select manually.")}
+function copySaved(i){const a=getSaved();if(a[i])copyText(a[i].text)}
+function removeSaved(i){if(!confirm("Delete this item?"))return;const a=getSaved();a.splice(i,1);setSaved(a);renderSaved();showToast("Deleted.")}
+function renderLibrary(){$("libraryItems").innerHTML=samples.map((s,i)=>`<div class="saved-item"><strong>${escapeHtml(s[1])}</strong><p>${escapeHtml(s[2])}</p><button class="btn secondary" onclick="useSample(${i})">Use this starter</button></div>`).join("")}
+function useSample(i){const s=samples[i];if(!s||!configs[s[0]])return;page(s[0]);const field=configs[s[0]].fields.find(f=>f[2]==="textarea"||f[2]==="text");if(!field)return;$(field[0]).value=s[2];lastResult="";$("result").textContent=EMPTY}
+function exportSaved(){const a=getSaved();if(!a.length)return;const blob=new Blob([JSON.stringify(a,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="dezgital-ai-studio-creations.json";link.click();URL.revokeObjectURL(url);showToast("Exported JSON!")}
+function importSaved(file){const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);if(!Array.isArray(parsed))throw new Error();const clean=parsed.filter(x=>x&&typeof x.text==="string").map(x=>({title:String(x.title||"Imported"),text:x.text,date:Number(x.date)||Date.now()}));const merged=[...clean,...getSaved()];if(setSaved(merged)){renderSaved();showToast(`Imported ${clean.length} item(s)!`)}}catch(e){showToast("Invalid JSON file.")}};reader.readAsText(file)}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>page(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>page(b.dataset.go)));
+$("generate").addEventListener("click",generate);
+$("clear").addEventListener("click",()=>{configs[current].fields.forEach(([id])=>{const el=$(id);if(el.tagName==="SELECT")el.selectedIndex=0;else el.value=""});delete drafts[current];lastResult="";$("result").textContent="Cleared. Enter a new idea."});
+$("copy").addEventListener("click",()=>lastResult?copyText(lastResult):showToast("Generate a result first."));
+$("save").addEventListener("click",()=>{if(!lastResult){showToast("Generate a result first.");return}const a=getSaved();a.unshift({title:configs[current].title,text:lastResult,date:Date.now()});if(setSaved(a))showToast("Saved to My Creations!")});
+$("exportJson").addEventListener("click",exportSaved);
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)importSaved(f);e.target.value=""});
+$("deleteAll").addEventListener("click",()=>{if(confirm("Delete all saved creations from this browser?")){setSaved([]);renderSaved();showToast("All deleted.")}});
+updateCount();page("dashboard");
+</script></body></html>
